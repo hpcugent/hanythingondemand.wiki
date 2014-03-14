@@ -19,12 +19,12 @@ The required steps to get started are fairly simple (from the loginnode)
 1. Setup the hanythingondemand environment. This will pull in Hadoop and Java (and hence `$EBVERSIONHADOOP` and `$EBVERSIONJAVA`).  
 `module load hanythingondemand`  
 2. Submit a job (default requests 5 nodes and has no email notification enabled)  
-`hod_pbs.py -C --hadoop-module=$EBVERSIONHADOOP --java-module=$EBVERSIONJAVA`  
+`hod_pbs -C --hadoop-module=$EBVERSIONHADOOP --java-module=$EBVERSIONJAVA`  
 
 ### Using the cluster
 1. On the loginnode, wait until the job starts. You can check the state of the job with:   
 
-`hod_pbs.py`  
+`hod_pbs`  
 
 You can also use the `-m` option to receive a notification email for when the job began (see options below). When the job is running (state R), you will get something like:
   
@@ -38,7 +38,7 @@ You can also use the `-m` option to receive a notification email for when the jo
 All is ready to start using hadoop within this screen session. If you need extra modules (eg Hive), you can load them with within the session. 
 
 4. To stop intermediate work, detach from the screen session using `Ctrl-a d` key combination  
-5. To stop the cluster completely, delete the job using `qdel` (the job id is printed with `hod_pbs.py`)  
+5. To stop the cluster completely, delete the job using `qdel` (the job id is printed with `hod_pbs`)  
 
 #### Initialise the environment
 If (for whatever reason) you want to setup the environment as it exists in the screen session, login on the (client) node and do:  
@@ -50,7 +50,7 @@ source /tmp/hod/$USER/0/localclient/config/hadoop-env.sh
 
 ## Options
 
-* `hod_pbs.py -h` returns all options.  
+* `hod_pbs -h` returns all options.  
 * The following options are the most common ones  
   * Resource manager options  
     * `-n` request number of nodes (default 5 nodes)  
