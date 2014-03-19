@@ -16,10 +16,10 @@ The `hanythingondemand` module provides a set of scripts to easily set up an ad-
 
 The required steps to get started are fairly simple (from the loginnode)  
 
-1. Setup the hanythingondemand environment. This will pull in Hadoop and Java (and hence `$EBVERSIONHADOOP` and `$EBVERSIONJAVA`).  
+1. Setup the hanythingondemand environment. This will pull in Hadoop and Java (This sets `$EBVERSIONHADOOP` and `$EBVERSIONJAVA` which are picked up by haynthingondemand) .  
 `module load hanythingondemand`  
 2. Submit a job (default requests 5 nodes and has no email notification enabled)  
-`hod_pbs -C --hadoop-module=$EBVERSIONHADOOP --java-module=$EBVERSIONJAVA`  
+`hod_pbs -C `  
 
 ### Using the cluster
 1. On the loginnode, wait until the job starts. You can check the state of the job with:   
