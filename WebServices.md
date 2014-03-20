@@ -11,7 +11,7 @@ To setup a SOCKS server connecting your local machine and the worker node, you n
 
 I have the following in my `~/.ssh/config`:
 ```
-Host node1234 node1234.mycluster.os node1234.mycluster.ipmi
+Host node1234
     ProxyCommand ssh -q loginnode.mydomain.tld 'exec nc -w 21600 %h %p'
     User username
 ```
