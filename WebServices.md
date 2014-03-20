@@ -29,7 +29,7 @@ In Firefox, I go to edit->preferences->advanced->Connection/Settings...
 **Note that the general internet may become unavailable while you have the browser setup with the SOCKS proxy so you will need to revert your settings to resume normal service.**
  
 ## Access the page:
-On the node I can check the IP by running ip addr show and taking the ip of the 'ib0' interface. The services should then be available in your browser:
+On the node I can check the IP by running `ip addr show` and taking the ip of the 'em1' interface. The services should then be available in your browser. Note that the `em1` interface might have a different name on your cluster. If you aren't sure you can either ask your administrators (or try all the IPs, there shouldn't be that many). 
 
 From [this page](http://blog.cloudera.com/blog/2009/08/hadoop-default-ports-quick-reference/) we can get the default ports for the browser:
 
