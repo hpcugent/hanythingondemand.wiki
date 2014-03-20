@@ -118,6 +118,10 @@ Hive creates some local files (derby.log and directories metastore_db and TempSt
 
 * No special modifications are need to get started if HOD is used, only the Hive module needs to be loaded with `module load Hive`  
 
+## Advanced
+* [[Where are my log files?|Logging and Configuration]]  
+* [[How can I access the web services?|WebServices]]
+
 ### Info
 * [Getting Started with Hive](https://cwiki.apache.org/confluence/display/Hive/GettingStarted)
 * For the MovieLens example get the 100k smaple data from [here](http://www.grouplens.org/node/73)
