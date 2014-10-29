@@ -16,10 +16,13 @@ The `hanythingondemand` module provides a set of scripts to easily set up an ad-
 
 The required steps to get started are fairly simple (from the loginnode)  
 
-1. Setup the hanythingondemand environment. This will pull in Hadoop and Java (This sets `$EBVERSIONHADOOP` and `$EBVERSIONJAVA` which are picked up by haynthingondemand) .  
-`module load hanythingondemand`  
+1. Run `module load hanythingondemand`. If you leave out the version you will normally be given the most recent version and that's usually ok.
 2. Submit a job (default requests 5 nodes and has no email notification enabled)  
-`hod_pbs -C `  
+`hod_pbs -C `
+
+  To submit a job to requisition 10 nodes, you can use the following:  
+`hod_pbs -C -n10 `
+  
 
 ### Using the cluster
 1. On the loginnode, wait until the job starts. You can check the state of the job with:   
