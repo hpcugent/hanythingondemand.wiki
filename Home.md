@@ -18,12 +18,11 @@ The required steps to get started are fairly simple (from the loginnode)
 
 1. Run `module load hanythingondemand`. If you leave out the version you will normally be given the most recent version and that's usually ok.
 2. Submit a job (default requests 5 nodes and has no email notification enabled)  
-`hod_pbs -C `
+`hod_pbs -C --config-config /path/to/hod.conf`
 
   To submit a job to requisition 10 nodes, you can use the following:  
-`hod_pbs -C -n10 `
+`hod_pbs -C -n10 --config-config /path/to/hod.conf`
   
-
 ### Using the cluster
 1. On the loginnode, wait until the job starts. You can check the state of the job with:   
 
@@ -67,24 +66,28 @@ source /tmp/hod/$USER/0/localclient/config/hadoop-env.sh
 ## Example
 After allocating the Hadoop cluster, you can use hadoop commands on it:
 
-* Make directory in HDFS
+* Make directory in HDFS (if using HDFS):
 
 `hadoop dfs -mkdir /mapredsystem/$USER`
 
 * Put data on cluster
-There are two ways to get data into the Hadoop cluster: using the native file system, and HDFS. Depending on your work load and environment it might not make sense to move the data into HDFS. If your system has a parallel file system (Lustre, GPFS, ets) then you can simply use the `file://` protocol prefix.
+Your administrators may have declined to use HDFS in their environment. This means you don't need to stage data in and out of the system and you might be taking advantage of Inifiband interconnects, etc. 
 
-For example:
+If they have provided you with configurations that use HDFS, then there are two ways to get data into the Hadoop cluster: using the the HDFS provided, or ignore it and use the native file system. 
+
+Depending on your work load and environment it might not make sense to move the data into HDFS. If your system has a parallel file system (Lustre, GPFS, ets) then you can simply use the `file://` protocol prefix.
+
+Using HDFS you can use the following:
+
+`hadoop dfs -put /usr/share/dict/linux.words /mapredsystem/$USER`
+
+If you decide to ignore the HDFS provided then you can use the underlying file system using the `file://` prefix. For example:
 
 `hadoop jar wordcount.jar WordCount 'file://$SOME_GPFS_MOUNT/data/corpora/gutenberg/*' file://$SOME_GPFS_MOUNT/output/job_hod_pbs_$(date +%Y%m%d-%H%M%S)`
 
 The `$(date +%Y%m%d-%H%M%S)` is merely to make the output directory new for each run (with a somewhat predictable name).
 
-If you do elect to put data into HDFS, then  you can do so as follows:
-
-`hadoop dfs -put /usr/share/dict/linux.words /mapredsystem/$USER`
-
-Here are some common operations:
+Here are some common operations using HDFS:
 
 List files: `hadoop dfs -ls /mapredsystem/$USER`
 
