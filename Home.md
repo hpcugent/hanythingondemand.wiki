@@ -18,15 +18,15 @@ The required steps to get started are fairly simple (from the loginnode)
 
 1. Run `module load hanythingondemand`. If you leave out the version you will normally be given the most recent version and that's usually ok.
 2. Submit a job (default requests 5 nodes and has no email notification enabled)  
-`hod_pbs -C --config-config /path/to/hod.conf`
+`hod_pbs.py -C --config-config /path/to/hod.conf`
 
   To submit a job to requisition 10 nodes, you can use the following:  
-`hod_pbs -C -n10 --config-config /path/to/hod.conf`
+`hod_pbs.py -C -n10 --config-config /path/to/hod.conf`
   
 ### Using the cluster
 1. On the loginnode, wait until the job starts. You can check the state of the job with:   
 
-`hod_pbs`  
+`hod_pbs.py`  
 
 You can also use the `-m` option to receive a notification email for when the job began (see options below). When the job is running (state R), you will get something like:
   
@@ -52,7 +52,7 @@ source /tmp/hod/$USER/0/localclient/config/hadoop-env.sh
 
 ## Options
 
-* `hod_pbs -h` returns all options.  
+* `hod_pbs.py -h` returns all options.  
 * The following options are the most common ones  
   * Resource manager options  
     * `-n` request number of nodes (default 5 nodes)  
