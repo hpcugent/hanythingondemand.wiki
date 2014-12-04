@@ -7,7 +7,7 @@ If you are an administrator of a cluster running the Torque resource manager, se
 The `hanythingondemand` module provides a set of scripts to easily set up an ad-hoc Hadoop cluster through PBS jobs. This ad-hoc Hadoop cluster will expose a `screen` session on one of the nodes from which you can login and run jobs.
 
 * When requesting `n` nodes, the job will use 1 node to start the main services (such as `namenode`, `jobtracker`, etc.) and client screen; and will use the remain `n-1` nodes to start the actual work related services (such as datanodes, tasktrackers, etc)  
-* HOD supports spawning clusters using Yarn or using Mapreduce1 (old style Hadoop).
+* HOD supports spawning clusters using Yarn or using Mapreduce1 (old style Hadoop) as well as [[Spark]]
 * HOD also supports HDFS and HBase
 
 ## Setup an ad-hoc cluster  
