@@ -21,8 +21,20 @@ Here we have the Meta section with version set to 1. Version refers to the hanyt
 * `directories` - directories to create. If the service would fail without some directories being created, they should be entered here.
 
 
-h1 Template parameters
-h1. Service configs
+#Template parameters
+There are some templating variables that can be entered into the configuration files. These use a dollar sign (`$`) prefix. 
+* `masterhostname` - hostname for the master node.
+* `masterdataname` - hostname for the Infiniband interface of the master node
+* `hostname` - hostname for the local node.
+* `hostaddress` - ip for the local node.
+* `dataname` - hostname for the Infiniband interface of the local node.
+* `dataaddress` - ip for the Infiniband interface of the local node.
+* `user` - user name of the  person running the cluster.
+* `pid` - process ID.
+* `workdir` - workdir as defined.
+* `localworkdir` - subdirectory of workdir qualified using the node name and a pid. This is used for keeping distinct per-node directories on a shared file system.
+
+# Service configs
 Service configs have three sections: Unit, Exec and Environment. Here is an example:
 
     [Unit]
