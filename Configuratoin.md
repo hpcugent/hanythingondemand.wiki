@@ -1,0 +1,47 @@
+The configuration of hanythingondemand starts with the `hod.conf` file. This is an `ini` style configuration file with at least two sections: `Meta` and `Config`. Here is an example taken from the Hadoop 2.3 configs:
+
+    [Meta]
+    version=1
+
+    [Config]
+    modules=Hadoop/2.3.0-cdh5.0.0
+    master_env=HADOOP_HOME,EBROOTHADOOP,JAVA_HOME
+    services=resourcemanager.conf,nodemanager.conf,screen.conf
+    config_writer=hod.config.writer.hadoop_xml
+    workdir=/tmp
+    directories=$localworkdir/dfs/name,$localworkdir/dfs/data
+
+Here we have the Meta section with version set to 1. Version refers to the hanythingondemand configuration version. This is a placeholder in case we change thhe configurations around. That's all the Meta is needed for at the moment.
+
+* `modules` - modules that must be loaded when the cluster begins.
+* `master_env` - environment variables to pass from the master node to the slave nodes. This is used because MPI slaves don't have an environment.
+* `services` - a list of service files containing start and stop script information.
+* `config_writer` - a reference to the python code that will output the configuration used by the services.
+* `workdir` - place where logs and temporary data is written. Configuration files will be copies here as well. `localworkdir` is a subdirectory of `workdir` and is useful for when `workdir` is on a shared file system.
+* `directories` - directories to create. If the service would fail without some directories being created, they should be entered here.
+
+
+h1 Template parameters
+h1. Service configs
+Service configs have three sections: Unit, Exec and Environment. Here is an example:
+
+    [Unit]
+    Name=nodemanager
+    RunsOn=all
+
+    [Service]
+    ExecStart=$$EBROOTHADOOP/sbin/yarn-daemon.sh start nodemanager 
+    ExecStop=$$EBROOTHADOOP/sbin/yarn-daemon.sh stop nodemanager
+    
+    [Environment]
+    YARN_NICENESS=1 /usr/bin/ionice -c2 -n0 /usr/bin/hwloc-bind socket:0
+    HADOOP_CONF_DIR=$localworkdir/conf
+    YARN_LOG_DIR=$localworkdir/log
+    YARN_PID_DIR=$localworkdir/pid
+
+* `Name` - name of the service.
+* `RunsOn` - `(all|master|slave)`.  Determines which nodes/group of nodes to run the service.
+* `ExecStartPre` - script to run before starting the service. e.g. used in HDFS to run the `-format` script.
+* `ExecStart` - script to start the service
+* `ExecStop` - script to stop the service
+* `Environment` - Environment variable definitions used for the service.
