@@ -1,3 +1,10 @@
+
+***
+
+### For updated documentation, see http://hod.readthedocs.io/en/latest/
+
+***
+
 The Hadoop stack has a suite of web services which make it easy to monitor jobs which are running. It's really useful for checking on progress of large jobs. You can use these same tools with hanythingondemand! However, as we are jumping through login nodes to the worker node in a cluster, the user experience for accessing the web services is not slick.
 
 To set this up, we need to follow these steps:
