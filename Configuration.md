@@ -1,3 +1,10 @@
+
+***
+
+### For updated documentation, see http://hod.readthedocs.io/en/latest/
+
+***
+
 The configuration of hanythingondemand starts with the `hod.conf` file. This is an `ini` style configuration file with at least two sections: `Meta` and `Config`. Here is an example taken from the Hadoop 2.3 configs:
 
     [Meta]
